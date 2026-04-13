@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Halaman</title>
+  <style>
+    table {
+      border-collapse: collapse;
+      text-align: center;
+    }
+
+    :not(.page) > td {
+      color: #00e;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <table border="1">
+    <tr height="100">
+      <td width="200" style="background-color: crimson;">Halaman 1</td>
+      <td width="200" style="background-color: orange;">Halaman 2</td>
+      <td width="200" style="background-color: yellow;">Halaman 3</td>
+    </tr>
+    <tr height="200" class="page">
+      <td width="200" colspan="3"></td>
+    </tr>
+    <tr height="100">
+      <td width="200" style="background-color: green;">Halaman 4</td>
+      <td width="200" style="background-color: cyan;">Halaman 5</td>
+      <td width="200" style="background-color: magenta;">Halaman 6</td>
+    </tr>
+  </table>
+  <script>
+    const table = document.querySelector('table');
+    const page = document.querySelector('.page td');
+    const first = table.children[0].children[0].children[0];
+
+    page.style.backgroundColor = first.style.backgroundColor;
+    page.textContent = first.textContent;
+
+    table.addEventListener('click', (ev) => {
+      page.style.backgroundColor = ev.target.style.backgroundColor;
+      page.textContent = ev.target.textContent;
+    });
+  </script>
+</body>
+</html>

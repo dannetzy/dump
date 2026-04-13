@@ -1,0 +1,41 @@
+* {
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.flash-container {
+  max-width: fit-content;
+  border: 4px solid black;
+  border-radius: 8px;
+  padding: 16px;
+  user-select: none;
+}
+
+.flash-container * {
+  text-align: center;
+}
+
+.flash-text.blur {
+  background-color: black;
+}
+
+.random-btn {
+  width: 100px;
+  height: 50px;
+  background-color: cornflowerblue;
+  border: none;
+  color: white;
+  font-size: medium;
+  font-weight: bold;
+  border-radius: 8px;
+  margin-top: 8px;
+
+  &:hover {
+    background-color: color-mix(in srgb, cornflowerblue 90%, white 20%);
+    cursor: pointer;
+  }
+
+  &:active {
+    background-color: color-mix(in srgb, cornflowerblue 90%, black 10%);
+  }
+}
