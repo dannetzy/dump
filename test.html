@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table, tr, td {
+            border: 3px solid black;
+            border-collapse: collapse;
+            text-align: center;
+            font-size: large;
+            font-family: sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        .click-btn {
+            height: 100px;
+            width: 200px;
+            background-color: aqua;
+        }
+
+        .spin {
+            margin: auto;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to   { transform: rotate(360deg); }
+        }
+
+        .dih {
+            animation: crt 0.5s linear infinite;
+        }
+        .puh {
+            z-index: 999;
+        }
+        @keyframes crt {
+            0% { transform: translateY(0); }
+            50%   { transform: translateY(-200px); }
+            100% { transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <table border="2">
+        <tr height="100">
+            <td width="200" colspan="2" bgcolor="blue">BIRU</td>
+            <!-- <td width="100"></td> -->
+            <td width="150" rowspan="3" bgcolor="red">MERAH</td>
+            <td width="100"></td>
+            <td width="300" rowspan="2" bgcolor="green">HIJAU</td>
+        </tr>
+        <tr height="150">
+            <td width="200"></td>
+            <td width="100" rowspan="2"></td>
+            <!-- <td width="150"></td> -->
+            <td width="100"></td>
+            <!-- <td width="300"></td> -->
+        </tr>
+        <tr height="200">
+            <td width="200" rowspan="2" bgcolor="pink">PINK</td>
+            <!-- <td width="100"></td> -->
+            <!-- <td width="150"></td> -->
+            <td width="100" colspan="2"></td>
+            <!-- <td width="300"></td> -->
+        </tr>
+        <tr height="300">
+            <!-- <td width="200"></td> -->
+            <td width="100"></td>
+            <td width="150" colspan="3" bgcolor="yellow">KUNING</td>
+            <!-- <td width="100"></td> -->
+            <!-- <td width="300"></td> -->
+        </tr>
+    </table>
+    <br>
+    <div>
+        <button class="click-btn">click to start</button> 
+        <span class="counter">0</span> clicks
+        <span class="cps">0</span> cps
+    </div>
+    <script>
+        let buttonClick = document.querySelector('.click-btn');
+        let spanCounter = document.querySelector('.counter');
+        let counter = 0;
+
+        buttonClick.addEventListener('click', () => {
+            counter++;
+            spanCounter.textContent = counter;
+        })
+    </script>
+    <table class="spin">
+        <tr height="100">
+            <td width="100" rowspan="3" bgcolor="red"></td>
+            <td width="100"></td>
+            <td width="100" rowspan="2" bgcolor="red"></td>
+            <td width="100" colspan="2" bgcolor="red"></td>
+            <!-- <td width="100"></td> -->
+        </tr>
+        <tr height="100">
+            <!-- <td width="100"></td> -->
+            <td width="100"></td>
+            <!-- <td width="100"></td> -->
+            <td width="100"></td>
+            <td width="100"></td>
+        </tr>
+        <tr height="100">
+            <!-- <td width="100"></td> -->
+            <td width="100" colspan="4" bgcolor="red"></td>
+            <!-- <td width="100"></td> -->
+            <!-- <td width="100"></td>
+            <td width="100"></td> -->
+        </tr>
+        <tr height="100">
+            <td width="100"></td>
+            <td width="100"></td>
+            <td width="100" rowspan="2" bgcolor="red"></td>
+            <td width="100"></td>
+            <td width="100" rowspan="2" bgcolor="red"></td>
+        </tr>
+        <tr height="100">
+            <td width="100" colspan="2" bgcolor="red"></td>
+            <!-- <td width="100"></td> -->
+            <!-- <td width="100"></td> -->
+            <td width="100"></td>
+            <!-- <td width="100"></td> -->
+        </tr>
+    </table>
+    <table class="puh">
+        <tr height="100">
+            <td width="100" style="background-color:#EDCBBD"></td>
+            <td width="100" style="background-color:pink"></td>
+            <td width="100" style="background-color:#EDCBBD "></td>
+        </tr>
+        <tr height="100">
+            <td width="100" style="background-color:#EDCBBD"></td>
+            <td width="100" style="background-color:pink"></td>
+            <td width="100" style="background-color:#EDCBBD "></td>
+        </tr>
+        <tr height="100">
+            <td width="100" style="background-color:#EDCBBD"></td>
+            <td width="100" style="background-color:pink"></td>
+            <td width="100" style="background-color:#EDCBBD "></td>
+        </tr>
+        <tr height="100">
+            <td width="100" style="background-color:#EDCBBD"></td>
+            <td width="100" style="background-color:pink"></td>
+            <td width="100" style="background-color:#EDCBBD "></td>
+        </tr>
+        <tr height="100">
+            <td width="100" style="background-color:#EDCBBD"></td>
+            <td width="100" style="background-color:pink"></td>
+            <td width="100" style="background-color:#EDCBBD "></td>
+        </tr>
+    </table>
+    <table class="dih">
+        <tr height="100">
+            <td width="100"></td>
+            <td width="100" rowspan="5" style="background-color:#543328"></td>
+            <td width="100"></td>
+        </tr>
+        <tr height="100">
+            <td width="100"></td>
+            <!-- <td width="100"></td> -->
+            <td width="100"></td>
+        </tr>
+        <tr height="100">
+            <td width="100"></td>
+            <!-- <td width="100"></td> -->
+            <td width="100"></td>
+        </tr>
+        <tr height="100">
+            <td width="100"></td>
+            <!-- <td width="100"></td> -->
+            <td width="100"></td>
+        </tr>
+        <tr height="100">
+            <td width="100" style="background-color:#543328"></td>
+            <!-- <td width="100"></td> -->
+            <td width="100" style="background-color:#543328"></td>
+        </tr>
+    </table>
+    <div class="kipas">
+        <img src="image.png" alt="Fan spin" width="400" class="fan spin">
+        <br>
+        <button class="on">on</button>
+        <button class="off">off</button>
+        <button class="speed">1</button>
+        <button class="speed">2</button>
+        <button class="speed">3</button>
+        <script>
+            const fan = document.querySelector('.fan');
+            const on = document.querySelector('.on');
+            const off = document.querySelector('.off');
+
+            on.addEventListener('click', () => {
+                fan.style.animationPlayState = 'running';
+            });
+            off.addEventListener('click', () => {
+                fan.style.animationPlayState = 'paused';
+            });
+        </script>
+    </div>
+</body>
+</html>
